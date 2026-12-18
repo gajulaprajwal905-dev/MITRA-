@@ -1,4 +1,4 @@
-import streamlit as st
+ import streamlit as st
 import google.generativeai as genai
 import edge_tts
 import asyncio
@@ -64,8 +64,10 @@ def ask_gemini(prompt, image=None):
         return "⚠️ Please enter your Gemini API Key in the left sidebar (or add it to Streamlit Secrets)."
     model = genai.GenerativeModel("gemini-2.5-flash")
     sys_instruction = f"You are MITRA AI, an empathetic Indian super-assistant. Respond in {lang} with a {emotion_mode} tone."
-    content = if image else f"{sys_instruction}\n\n{prompt}"
-    return model.generate_content(content).text
+    full_prompt = f"{sys_instruction}\n\n{prompt}"
+    if image is not None:
+        return model.generate_content().text
+    return model.generate_content(full_prompt).text
 
 st.markdown("# ☸️ MITRA AI • మిత్ర ULTRA")
 st.caption("22 Languages • Krishi • Health • Tutor • News • Business • ఓం నమో వేంకటేశాయ")
